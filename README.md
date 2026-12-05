@@ -100,6 +100,12 @@ No other code changes are required!
 
 ---
 
+## Custom TelegramBot API
+
+- **BaseUrl**: `.WithTelegramBotBaseUrl("<telegram bot compatible api url (ex. https://tapi.bale.ai)>")`
+
+---
+
 ## Advanced Configuration
 
 - `WithController(string name, string template)` — Customize controller name and route template.
