@@ -116,6 +116,20 @@ public class TgBotPlayOptions
     }
 
     /// <summary>
+    /// Configures the bot to use webhook or polling for receiving updates.
+    /// </summary>
+    /// <param name="connectionMethod">The connection method used for receiving updates (polling or webhook).</param>
+    /// <param name="host">The host URL where the webhook will be registered.</param>
+    /// <returns>The current instance for method chaining.</returns>
+    public TgBotPlayOptions AsClient(TgBotPlayConnectionMethod connectionMethod, string? host)
+    {
+        ConnectionMethod = connectionMethod;
+        Host = host;
+
+        return this;
+    }
+
+    /// <summary>
     /// Configures the controller name and route template.
     /// </summary>
     /// <param name="name">The name of the controller.</param>
