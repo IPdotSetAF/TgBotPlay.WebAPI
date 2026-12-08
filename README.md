@@ -96,13 +96,12 @@ The controller route and endpoint name can be customized using `WithController(.
 - **Polling**: `.AsPollingClient()`
 - **Webhook**: `.AsWebHookClient("<host name(ex. https://xyz.com)>")`
 
+or more configuration friendly:
+
+- **Polling**: `AsClient(ConnectionMethod.POLLING, null)`
+- **Webhook**: `AsClient(ConnectionMethod.WEBHOOK, "<host name(ex. https://xyz.com)>")`
+
 No other code changes are required!
-
----
-
-## Custom TelegramBot API
-
-- **BaseUrl**: `.WithTelegramBotBaseUrl("<telegram bot compatible api url (ex. https://tapi.bale.ai)>")`
 
 ---
 
@@ -112,6 +111,7 @@ No other code changes are required!
 - `WithPollingInterval(double seconds = 5d)` — Set polling interval in seconds.
 - `WithWebHookRefreshInterval(double minutes = 60d)` — Set how often webhook is refreshed.
 - `SetDropPendingUpdates(bool dropPendingChanges = false)` — Set how pending messages are processed when bot starts.
+- `.WithTelegramBotBaseUrl("<telegram bot compatible api url (ex. https://tapi.bale.ai)>")` — Set Telegram bot base url to use a third party telegram compatible API.
 
 ---
 

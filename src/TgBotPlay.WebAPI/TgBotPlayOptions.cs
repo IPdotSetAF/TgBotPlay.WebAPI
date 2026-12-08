@@ -1,5 +1,4 @@
-﻿using Microsoft.Extensions.Hosting;
-using TgBotPlay.WebAPI.Utils;
+﻿using TgBotPlay.WebAPI.Utils;
 
 namespace TgBotPlay.WebAPI;
 
@@ -116,6 +115,20 @@ public class TgBotPlayOptions
     }
 
     /// <summary>
+    /// Configures the bot to use webhook or polling for receiving updates.
+    /// </summary>
+    /// <param name="connectionMethod">The connection method used for receiving updates (polling or webhook).</param>
+    /// <param name="host">The host URL where the webhook will be registered.</param>
+    /// <returns>The current instance for method chaining.</returns>
+    public TgBotPlayOptions AsClient(TgBotPlayConnectionMethod connectionMethod, string? host)
+    {
+        ConnectionMethod = connectionMethod;
+        Host = host;
+
+        return this;
+    }
+
+    /// <summary>
     /// Configures the controller name and route template.
     /// </summary>
     /// <param name="name">The name of the controller.</param>
@@ -160,16 +173,14 @@ public class TgBotPlayOptions
     }
 
     /// <summary>
-    /// Sets the base url for access the telegram bot api (this lets you use other Telegram bot compatible APIs)
+    /// Sets the base url used to access the telegram bot api.
+    /// This lets you use other Telegram bot compatible APIs.
     /// </summary>
-    /// <param name="url">The base url for access the telegram bot api</param>
+    /// <param name="baseUrl">The base url used to access the telegram bot api. If null will fallback to telegram baseurl.</param>
     /// <returns>The current instance for method chaining.</returns>
-    /// <exception cref="ArgumentNullException">url can not be null or empty.</exception>
-    public TgBotPlayOptions WithTelegramBotBaseUrl(string url)
+    public TgBotPlayOptions WithTelegramBotBaseUrl(string? baseUrl)
     {
-        if (string.IsNullOrWhiteSpace(url))
-            throw new ArgumentNullException("url can not be null or empty.", nameof(url));
-        TelegramBotBaseUrl = url;
+        TelegramBotBaseUrl = baseUrl;
 
         return this;
     }
