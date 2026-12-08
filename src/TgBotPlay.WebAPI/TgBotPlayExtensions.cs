@@ -56,6 +56,8 @@ public static class TgBotPlayExtensions
 
         services.AddScoped<TgBotPlayAuthorizationFilter>();
 
+        services.AddHostedService<TgBotPlayStartupService>();
+
         return services;
     }
 
