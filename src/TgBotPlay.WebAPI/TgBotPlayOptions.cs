@@ -1,4 +1,5 @@
-﻿using TgBotPlay.WebAPI.Utils;
+﻿using Telegram.Bot.Types;
+using TgBotPlay.WebAPI.Utils;
 
 namespace TgBotPlay.WebAPI;
 
@@ -54,9 +55,14 @@ public class TgBotPlayOptions
     public string? Secret { get; private set; }
 
     /// <summary>
-    /// Gets the base url for access the telegram bot api (this lets you use other Telegram bot compatible APIs)
+    /// Gets the base url for access the telegram bot api (this lets you use other Telegram bot compatible APIs).
     /// </summary>
     public string? TelegramBotBaseUrl { get; private set; }
+
+    /// <summary>
+    /// Gets the bot commands to list on the bot commands menu.
+    /// </summary>
+    public BotCommand[]? BotCommands { get; private set; }
 
     /// <summary>
     /// Gets the complete webhook URL constructed from host and route template.
@@ -181,6 +187,24 @@ public class TgBotPlayOptions
     public TgBotPlayOptions WithTelegramBotBaseUrl(string? baseUrl)
     {
         TelegramBotBaseUrl = baseUrl;
+
+        return this;
+    }
+
+    /// <summary>
+    /// Sets the bot commands that will be listed in the bot menu.
+    /// </summary>
+    /// <param name="commands">Array of bot commands.</param>
+    /// <returns>The current instance for method chaining.</returns>
+    /// <exception cref="ArgumentNullException">Thrown when commands array is null.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when commands array is empty.</exception>
+    public TgBotPlayOptions WithCommands(BotCommand[] commands)
+    {
+        if (commands == null)
+            throw new ArgumentNullException("commands can not be null.", nameof(commands));
+        if (commands.Length==0)
+            throw new ArgumentOutOfRangeException("commands can not be empty.", nameof(commands));
+        BotCommands = commands;
 
         return this;
     }
